@@ -95,11 +95,15 @@ The project-id that should be used. **Required** unless `LOCIZE_PROJECTID` (or `
 
 ### `overridden-only`
 
-**Optional** Downloads only the current overridden (unpublished) translations of a tenant or branch project. Counts as private downloads like `unpublished` (default: false).
+**Optional** Downloads only the current overridden (unpublished) translations of a tenant or workspace project. Counts as private downloads like `unpublished` (default: false).
+
+### `workspace`
+
+**Optional** The workspace name (or id) that should be targeted. Workspaces used to be called branches.
 
 ### `branch`
 
-**Optional** The branch name (or id) that should be targeted.
+**Optional** Deprecated, use `workspace`. The branch name (or id) that should be targeted.
 
 ### `dry`
 
@@ -155,7 +159,7 @@ steps:
       LOCIZE_PROJECTID: ${{ secrets.LOCIZE_PROJECT_ID }}
 ```
 
-### Sync a specific branch
+### Sync a specific workspace
 
 ```yaml
 - uses: locize/sync@v2
@@ -163,7 +167,7 @@ steps:
     api-key: ${{ secrets.LOCIZE_API_KEY }}
     project-id: ${{ secrets.LOCIZE_PROJECT_ID }}
     path: locales
-    branch: feature-v2
+    workspace: feature-v2
 ```
 
 ### Sync only a pull request's changes

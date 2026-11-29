@@ -95,7 +95,9 @@ if [ ! -z "$INPUT_OVERRIDDEN_ONLY" ]; then
   COMMAND="$COMMAND --overridden-only $INPUT_OVERRIDDEN_ONLY"
 fi
 
-if [ ! -z "$INPUT_BRANCH" ]; then
+if [ ! -z "$INPUT_WORKSPACE" ]; then
+  COMMAND="$COMMAND --workspace $INPUT_WORKSPACE"
+elif [ ! -z "$INPUT_BRANCH" ]; then
   COMMAND="$COMMAND --branch $INPUT_BRANCH"
 fi
 
