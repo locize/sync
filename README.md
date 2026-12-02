@@ -87,7 +87,11 @@ The project-id that should be used. **Required** unless `LOCIZE_PROJECTID` (or `
 
 ### `path-mask`
 
-**Optional** This will define the folder and file structure; do not add a file extension (default: {{language}}/{{namespace}}).
+**Optional** This will define the folder and file structure; do not add a file extension (default: {{language}}/{{namespace}}). Quote a mask that starts with `{{` in the workflow file.
+
+### `reference-language-path-mask`
+
+**Optional** The path mask of the reference language when its files have no language code, used instead of path-mask for that language; do not add a file extension, e.g. values/{{namespace}} for Android or {{namespace}} for Java and .NET. A file name of the namespace alone needs the namespace input, else the sync stops (default: the reference language uses path-mask). Quote a mask that starts with `{{` in the workflow file. Requires locize-cli >= 12.13 (installed automatically).
 
 ### `unpublished`
 
@@ -193,4 +197,20 @@ jobs:
           path: locales
           auto-translate: true
           changed-only: true
+```
+
+### Sync an Android app (a source file without a language code)
+
+The reference language sits in `values/strings.xml`, the others in `values-de/strings.xml`, `values-pt-rBR/strings.xml` and so on (Android's code for `pt-BR`). Strings marked `translatable="false"` are not sent to Locize and stay in `values/strings.xml`. For the first import of the existing translations, run it once with `reference-language-only: false` and the languages listed in `languages` (for example `en,de,pt-BR`), as a folder like `values-de` of a language the Locize project does not have yet is not discovered; afterwards the sync sends the reference language and writes the other languages from Locize:
+
+```yaml
+- uses: locize/sync@v2
+  with:
+    api-key: ${{ secrets.LOCIZE_API_KEY }}
+    project-id: ${{ secrets.LOCIZE_PROJECT_ID }}
+    path: app/src/main/res
+    format: android
+    path-mask: 'values-{{language}}/{{namespace}}'
+    reference-language-path-mask: 'values/{{namespace}}'
+    namespace: strings
 ```
